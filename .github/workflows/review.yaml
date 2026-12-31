@@ -1,0 +1,18 @@
+name: Review Dockerfile
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Hadolint
+        run: docker run --rm -i hadolint/hadolint:v2.12.0 < Dockerfile
+      - name: Trivy
+        if: always()
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
+        with:
+          scan-type: config
+          scan-ref: .
+          exit-code: "1"
