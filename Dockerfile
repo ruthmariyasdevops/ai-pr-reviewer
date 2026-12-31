@@ -1,7 +1,7 @@
 FROM python:3.13-slim
 WORKDIR /app
-COPY . .
 RUN pip install requests==2.34.2 --no-cache-dir
+COPY . .
 RUN useradd app
 USER app
 CMD ["python", "app.py"]
