@@ -18,4 +18,4 @@ answer = client.interactions.create(model="gemini-3.5-flash-lite", input=prompt)
 print(answer.output_text)
 
 with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
-    out.write(answer.output_text)
+        out.write(answer.output_text)
