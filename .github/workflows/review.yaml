@@ -8,7 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Hadolint
-        run: docker run --rm -i hadolint/hadolint:v2.12.0 < Dockerfile
+        shell: bash
+        run: docker run --rm -i hadolint/hadolint:v2.12.0 < Dockerfile | tee hadolint.txt
       - name: Trivy
         if: always()
         uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
@@ -16,3 +17,11 @@ jobs:
           scan-type: config
           scan-ref: .
           exit-code: "1"
+          output: trivy.txt
+      - name: AI explanation
+        if: always()
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python -m pip install google-genai
+          python review.py
